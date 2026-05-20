@@ -18,14 +18,16 @@ jobs:
           from pathlib import Path
           import re
 
-          skill = Path("skills/ios-app-icon-designer/SKILL.md")
+          skill = Path("skills/apple-icon-designer/SKILL.md")
           text = skill.read_text()
           assert text.startswith("---\n"), "SKILL.md must start with YAML frontmatter"
           frontmatter = text.split("---", 2)[1]
-          assert re.search(r"^name: ios-app-icon-designer$", frontmatter, re.M), "missing name"
+          assert re.search(r"^name: apple-icon-designer$", frontmatter, re.M), "missing name"
           assert re.search(r"^description: .+", frontmatter, re.M), "missing description"
           print("skill metadata ok")
           PY
 
       - name: Syntax check helper script
-        run: python3 -m py_compile skills/ios-app-icon-designer/scripts/export_icon_renditions.py
+        run: |
+          python3 -m py_compile skills/apple-icon-designer/scripts/export_icon_renditions.py
+          python3 -m py_compile skills/apple-icon-designer/scripts/compile_icon_assets.py

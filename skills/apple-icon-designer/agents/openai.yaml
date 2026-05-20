@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Icon Designer"
+  short_description: "Design and ship Icon Composer app icons"
+  default_prompt: "Use $apple-icon-designer to explore icon directions, build generated PNG layers, and compile a native Apple app icon with Icon Composer."
